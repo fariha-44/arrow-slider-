@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Section Centered Text</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html { height: 100%; font-family: Arial, sans-serif; }
+  
+  /* Navbar */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    padding: 15px 50px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000;
+    background: transparent;
+  }
+  .logo img { height: 40px; width: auto; display: inline-block; vertical-align: middle; }
+  .nav-right ul {
+    display: flex; list-style: none; gap: 25px; margin: 0; padding: 0;
+  }
+  .nav-right ul li a {
+    color: white; text-decoration: none; font-size: 1rem; transition: color 0.3s;
+  }
+  .nav-right ul li a:hover { color: #f0a500; }
+  
+  /* Hero Section */
+  .hero {
+    height: 100vh;
+    background: url('./backphoto.jpg') no-repeat center center/cover;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; color: white;
+    padding: 120px 20px 0;
+    position: relative;
+  }
+  .slider-text {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; min-height: 9rem; margin-bottom: 30px; position: relative;
+  }
+  .slider-text h2 { width: 100%; margin: 0; line-height: 1.3; text-align: center; }
+  .slider-text h2 span {
+    display: block; opacity: 0; transform: translateX(100px);
+    animation: slideFadeRight 3s infinite; margin-bottom: 10px;
+  }
+  .slider-text h2 span:nth-child(1) { font-size: 2.2rem; font-weight: 900; }
+  .slider-text h2 span:nth-child(2) { font-size: 1.1rem; font-weight: 400; }
+  .btn-start {
+    padding: 16px 40px; background: #f0a500; color: black; border: none; border-radius: 25px;
+    font-size: 1.4rem; cursor: pointer; transition: background 0.3s;
+    margin-top: 30px; margin-bottom: 40px; font-weight: bold;
+    opacity: 0; transform: translateX(100px); animation: slideFadeRight 3s infinite;
+  }
+  .btn-start:hover { background: white; color: black; }
+  @keyframes slideFadeRight {
+    0% { opacity: 0; transform: translateX(100px);}
+    10%,90% { opacity: 1; transform: translateX(0);}
+    100% { opacity: 0; transform: translateX(-100px);}
+  }
+  @media (max-width: 600px) {
+    .slider-text { min-height: 4.5rem; }
+    .slider-text h2 span:nth-child(1) { font-size: 1.2rem; }
+    .slider-text h2 span:nth-child(2) { font-size: 0.8rem; }
+    .btn-start { font-size: 1rem; padding: 10px 20px; }
+  }
+  
+  /* About Services Section */
+  .about-services {
+    background: #fff; padding: 80px 0 60px 0; text-align: center;
+  }
+  .about-welcome { font-size: 2rem; color: #222; margin-bottom: 10px; }
+  .about-title { font-size: 2.5rem; font-weight: 800; color: #111; margin-bottom: 0; }
+  .about-underline {
+    width: 70px; height: 3px; background: #ff4d8a;
+    margin: 18px auto 24px auto; border-radius: 2px;
+  }
+  .about-desc {
+    color: #555; font-size: 1.15rem; max-width: 900px;
+    margin: 0 auto 60px auto; line-height: 1.7;
+  }
+  .about-services-row {
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .about-service {
+    flex: 1 1 260px; max-width: 340px; min-width: 220px;
+    display: flex; flex-direction: column; align-items: center; margin-bottom: 40px;
+  }
+  .about-icon {
+    width: 90px; height: 90px; border-radius: 50%; border: 1.5px dashed #ff4d8a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.7rem; color: #ff4d8a; margin-bottom: 30px; transition: background 0.2s, color 0.2s;
+  }
+  .about-service-title { font-size: 1.35rem; font-weight: 700; color: #222; margin-bottom: 18px; }
+  .about-service-desc { color: #555; font-size: 1.08rem; line-height: 1.7; }
+  .about-service:hover .about-icon { background: #ff4d8a; color: #fff; }
+  @media (max-width: 1000px) {
+    .about-services-row { flex-direction: column; gap: 32px; align-items: center; }
+    .about-service { max-width: 400px; width: 90%; }
+  }
+  
+  /* About Section */
+  .about-container {
+    display: flex; align-items: center; justify-content: center; gap: 50px;
+    max-width: 1000px; margin: 50px auto; flex-wrap: wrap;
+  }
+  .about-image { flex: 1; }
+  .about-image img { width: 100%; max-width: 450px; border-radius: 10px; }
+  .about-content { flex: 1; }
+  .about-content h2 { font-size: 2rem; margin-bottom: 20px; color: #333; }
+  .about-content p { font-size: 1rem; margin-bottom: 30px; color: #555; line-height: 1.6; }
+  .ratings { display: flex; flex-direction: column; gap: 20px; }
+  .rating span { font-weight: bold; margin-bottom: 5px; display: flex; justify-content: space-between; color: #333; }
+  .bar { width: 100%; height: 20px; background: #eee; border-radius: 10px; overflow: hidden; }
+  .fill { height: 100%; width: 0%; border-radius: 10px; background: linear-gradient(90deg, orange, yellow); animation-fill-mode: forwards; }
+  .fill-design { animation: fillBar 2s ease-in-out 0.5s forwards; width: 90%; }
+  .fill-dev { animation: fillBar 2s ease-in-out 0.7s forwards; width: 75%; }
+  .fill-brand { animation: fillBar 2s ease-in-out 0.9s forwards; width: 85%; }
+  @keyframes fillBar { 0% { width: 0%; } 100% { width: inherit; } }
+  @media (max-width: 900px) {
+    .about-container { flex-direction: column; align-items: center; }
+    .about-image, .about-content { max-width: 100%; }
+  }
+  
+  /* Services Section */
+  #services { padding: 60px 80px; background: #f9f9f9; }
+  .services-container {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  }
+  .service-box {
+    background: #fff; padding: 30px; border-radius: 12px; text-align: left;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05); transition: 0.3s;
+  }
+  .service-box:hover { transform: translateY(-8px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+  .service-icon { font-size: 2.8rem; color: #ff4d8a; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; transition: color 0.2s; }
+  .service-box:hover .service-icon { color: #ff9bbf; }
+  .service-box h3 { font-size: 20px; margin-bottom: 10px; font-weight: bold; }
+  .service-box p { color: #555; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .services-container { grid-template-columns: 1fr; }
+  }
+  
+  /* Stats Section */
+  .stats-section {
+    background: rgba(20,20,20,0.7);
+    background-image: url('./back2.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+  }
+  .stat-box { text-align: center; flex: 1; }
+  .stat-icon { font-size: 3rem; color: #ff4d8a; margin-bottom: 18px; }
+  .stat-number {
+    font-size: 3rem; font-weight: 800; color: #fff; margin-bottom: 10px;
+    animation: statPop 1.2s cubic-bezier(.4,2,.6,1) both;
+    will-change: opacity, transform;
+  }
+  @keyframes statPop {
+    0% { opacity: 0; transform: scale(0.7);}
+    60% { opacity: 1; transform: scale(1.15);}
+    100% { opacity: 1; transform: scale(1);}
+  }
+  .stat-text { color: #fff; font-size: 1.2rem; margin-top: 10px; }
+  @media (max-width: 900px) {
+    .stats-section { flex-direction: column; gap: 40px; }
+  }
+  
+  /* Portfolio Section */
+  #portfolio { padding: 80px 20px; background: #fff; text-align: center; }
+  .section-title { font-size: 2rem; margin-bottom: 40px; color: #333; }
+  .portfolio-container {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px; max-width: 1100px; margin: 0 auto;
+  }
+  .portfolio-item {
+    position: relative; overflow: hidden; border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer; height: 300px;
+  }
+  .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
+  .portfolio-item:hover img { transform: scale(1.1); }
+  .portfolio-item .overlay { position: absolute; }
+  
+  /* Service Icons Section */
+  .service-icons-section { background: #18151d; padding: 60px 0 40px 0; text-align: center; }
+  .service-icons-title { color: #fff; font-size: 2.2rem; font-weight: 700; margin-bottom: 30px; letter-spacing: 1px; }
+  .service-icons-row {
+    display: flex; justify-content: center; gap: 40px; max-width: 900px; margin: 0 auto;
+  }
+  .service-icon-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 36px 38px 28px 38px; display: flex; flex-direction: column; align-items: center;
+    min-width: 200px; transition: box-shadow 0.2s, background 0.2s;
+  }
+  .service-icon-card:hover {
+    background: linear-gradient(90deg, #ff4d8a, #ff9bbf);
+    box-shadow: 0 8px 32px rgba(255,77,138,0.12);
+  }
+  .service-icon-card .icon { font-size: 2.8rem; color: #ff4d8a; margin-bottom: 18px; transition: color 0.2s; }
+  .service-icon-card:hover .icon { color: #fff; }
+  .service-icon-card .label { color: #fff; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.5px; }
+  @media (max-width: 800px) {
+    .service-icons-row { flex-direction: column; gap: 24px; align-items: center; }
+    .service-icon-card { min-width: 0; width: 80%; }
+  }
+  
+  /* Pricing Section */
+  .pricing-section { background: #fff; padding: 90px 0 70px 0; text-align: center; }
+  .pricing-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 18px; color: #222; letter-spacing: 1px; position: relative; }
+  .pricing-title::after {
+    content: ""; display: block; width: 70px; height: 3px;
+    background: linear-gradient(90deg,#ff4d8a,#ff9bbf); margin: 18px auto 0 auto; border-radius: 2px;
+  }
+  .pricing-row {
+    display: flex; justify-content: center; gap: 38px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .pricing-card {
+    background: #fff; border-radius: 18px; box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    padding: 38px 32px 32px 32px; min-width: 260px; max-width: 340px; flex: 1 1 300px;
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .pricing-card:hover { box-shadow: 0 16px 48px rgba(255,77,138,0.13); transform: translateY(-8px) scale(1.03); }
+  .pricing-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 18px; color: #222; }
+  .price { font-size: 3.2rem; font-weight: 800; color: #222; margin-bottom: 0; display: flex; align-items: flex-end; gap: 4px; }
+  .price sup { font-size: 1.3rem; color: #222; margin-bottom: 8px; }
+  .per { color: #ff4d8a; font-size: 1.1rem; margin-bottom: 20px; margin-top: 2px; font-weight: 500; }
+  .pricing-card ul { list-style: none; padding: 0; margin: 0 0 28px 0; text-align: left; }
+  .pricing-card ul li { font-size: 1.08rem; color: #222; margin-bottom: 8px; font-weight: 500; }
+  .pricing-card ul .strike { color: #aaa; text-decoration: line-through; }
+  .order-btn {
+    background: #fff; color: #ff4d8a; border: 2px solid #ff4d8a; border-radius: 999px;
+    padding: 12px 38px; font-weight: 700; font-size: 1.08rem; cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s; box-shadow: 0 4px 18px rgba(255,77,138,0.08);
+  }
+  .order-btn:hover { background: linear-gradient(90deg,#ff4d8a,#ff9bbf); color: #fff; border-color: transparent; }
+  .pricing-card.popular { box-shadow: 0 16px 48px rgba(255,77,138,0.18); z-index: 2; border: 2px solid #ff4d8a; position: relative; }
+  .ribbon {
+    position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(90deg,#ff4d8a,#ff9bbf); color: #fff; font-weight: 700; font-size: 1.1rem;
+    padding: 7px 38px 7px 38px; border-radius: 6px 6px 0 0; box-shadow: 0 4px 18px rgba(255,77,138,0.13); letter-spacing: 1px;
+  }
+  @media (max-width: 900px) {
+    .pricing-row { flex-direction: column; gap: 32px; align-items: center; }
+    .pricing-card { max-width: 400px; width: 90%; }
+  }
+  
+  /* Testimonials Section */
+  .testimonials-section { background: #fafbfc; padding: 90px 0 70px 0; text-align: center; position: relative; }
+  .testimonials-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 18px; color: #222; letter-spacing: 1px; position: relative; }
+  .testimonials-title::after {
+    content: ""; display: block; width: 70px; height: 2px; background: #ff4d8a; margin: 18px auto 0 auto; border-radius: 2px;
+  }
+  .testimonials-row { display: flex; justify-content: center; gap: 38px; margin-top: 40px; flex-wrap: wrap; }
+  .testimonial-card {
+    background: #fff; border-radius: 14px; box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    padding: 38px 32px 32px 32px; min-width: 260px; max-width: 370px; flex: 1 1 300px;
+    display: flex; flex-direction: column; align-items: center; position: relative; margin-bottom: 60px;
+  }
+  .testimonial-content { color: #555; font-size: 1.08rem; margin-bottom: 40px; min-height: 90px; }
+  .testimonial-quote {
+    position: absolute; left: 50%; bottom: -32px; transform: translateX(-50%);
+    background: #fff; box-shadow: 0 4px 18px rgba(255,77,138,0.10); color: #ff4d8a;
+    font-size: 1.2rem; font-weight: 600; border-radius: 50%; width: 56px; height: 56px;
+    display: flex; align-items: center; justify-content: center; z-index: 2;
+  }
+  .testimonial-user { display: flex; align-items: center; gap: 16px; margin-top: 48px; text-align: left; justify-content: center; }
+  .testimonial-user img {
+    width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+    border: 4px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .user-name { font-weight: 700; color: #222; font-size: 1.1rem; }
+  .user-role { color: #888; font-size: 0.98rem; font-weight: 600; }
+  @media (max-width: 900px) {
+    .testimonials-row { flex-direction: column; gap: 32px; align-items: center; }
+    .testimonial-card { max-width: 400px; width: 90%; }
+  }
+  
+  /* Hero Main Section */
+  .hero-main {
+    min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .hero-overlay {
+    width: 100%; height: 100%; background: rgba(20,20,20,0.65);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-content {
+    background-image: url(./backphoto.jpg);
+    text-align: center; background-attachment: fixed;
+    background-repeat: no-repeat; background-position: center;
+    background-color: #0f1113; color: #1e1b1b; margin: 0 auto;
+  }
+  .hero-tag { margin-top: 10px; color: #ff4d8a; font-weight: 600; font-size: 1.1rem; margin-bottom: 18px; letter-spacing: 1px; }
+  .hero-title { font-size: 2.8rem; font-weight: 900; margin-bottom: 28px; line-height: 1.1; text-align: center; color: #fff;}
+  .hero-desc { font-size: small; color: #c3bbbb; margin-bottom: 38px; line-height: 1.6; text-align: center; }
+  .hero-btn {
+    background: linear-gradient(90deg,#ff4d8a,#ff9bbf); color: #fff; border: none; border-radius: 999px;
+    padding: 18px 48px; font-size: 1.25rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 24px rgba(255,77,138,0.13); transition: background 0.2s, color 0.2s; margin-bottom: 10px;
+  }
+  .hero-btn:hover { background: #fff; color: #ff4d8a; }
+  @media (max-width: 700px) {
+    .hero-title { font-size: 1.5rem; }
+    .hero-content { padding: 0 10px; }
+    .hero-btn { font-size: 1rem; padding: 12px 28px; }
+  }
+  
+  /* Team Section */
+  .team-section { background: #fff; padding: 80px 0 60px 0; text-align: center; }
+  .team-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 18px; color: #222; letter-spacing: 1px; position: relative; }
+  .team-title::after {
+    content: ""; display: block; width: 70px; height: 3px;
+    background: linear-gradient(90deg,#ff4d8a,#ff9bbf); margin: 18px auto 0 auto; border-radius: 2px;
+  }
+  .team-row { display: flex; justify-content: center; gap: 38px; margin-top: 40px; flex-wrap: wrap; }
+  .team-card {
+    background: #fafbfc; border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    padding: 0 0 28px 0; min-width: 260px; max-width: 320px; flex: 1 1 240px;
+    display: flex; flex-direction: column; align-items: center; position: relative;
+    transition: box-shadow 0.2s, transform 0.2s; overflow: hidden;
+  }
+  .team-card:hover { box-shadow: 0 16px 48px rgba(255,77,138,0.13); transform: translateY(-8px) scale(1.03); }
+  .team-img {
+    width: 100%; height: 340px; position: relative; overflow: hidden;
+    border-radius: 14px 14px 0 0; background: #eee; display: flex; align-items: flex-end; justify-content: center;
+  }
+  .team-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 0.3s; }
+  .team-card:hover .team-img img { filter: brightness(0.7) blur(1px); }
+  .team-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg,#ff4d8a 0%,#ff9bbf 100%);
+    opacity: 0; display: flex; align-items: center; justify-content: center; gap: 28px; transition: opacity 0.3s; z-index: 2;
+  }
+  .team-card:hover .team-overlay { opacity: 0.92; }
+  .team-overlay a { color: #fff; font-size: 1.5rem; transition: color 0.2s, transform 0.2s; margin: 0 6px; }
+  .team-overlay a:hover { color: #222; transform: scale(1.2); }
+  .team-name { font-weight: 700; color: #222; font-size: 1.2rem; margin-top: 18px; }
+  .team-role { color: #888; font-size: 1.05rem; font-weight: 600; margin-top: 6px; }
+  @media (max-width: 1100px) {
+    .team-row { gap: 18px; }
+    .team-img { height: 260px; }
+  }
+  @media (max-width: 800px) {
+    .team-row { flex-direction: column; gap: 32px; align-items: center; }
+    .team-card { max-width: 400px; width: 90%; }
+  }
+  
+  /* News Section */
+  .news-section { background: #fafbfc; padding: 90px 0 70px 0; text-align: center; }
+  .news-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 18px; color: #222; letter-spacing: 1px; position: relative; }
+  .news-title::after {
+    content: ""; display: block; width: 70px; height: 3px;
+    background: linear-gradient(90deg,#ff4d8a,#ff9bbf); margin: 18px auto 0 auto; border-radius: 2px;
+  }
+  .news-row { display: flex; justify-content: center; gap: 38px; margin-top: 40px; flex-wrap: wrap; }
+  .news-card {
+    background: #fff; border-radius: 18px; box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    overflow: hidden; min-width: 260px; max-width: 370px; flex: 1 1 300px;
+    display: flex; flex-direction: column; align-items: stretch; margin-bottom: 30px;
+    transition: box-shadow 0.2s, transform 0.2s; position: relative;
+  }
+  .news-card:hover { box-shadow: 0 16px 48px rgba(255,77,138,0.13); transform: translateY(-8px) scale(1.03); }
+  .news-img img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .news-content {
+    padding: 36px 32px 32px 32px; display: flex; flex-direction: column; align-items: flex-start;
+    background: #fff; position: relative;
+  }
+  .news-date {
+    font-size: 2.5rem; font-weight: 800; color: #ff4d8a; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .news-date span { font-size: 2.5rem; font-weight: 800; color: #ff4d8a; margin-right: 8px; }
+  .news-headline { font-size: 1.15rem; font-weight: 700; color: #222; margin-bottom: 12px; margin-top: 6px; text-align: left; }
+  .news-meta { font-size: 0.98rem; color: #bbb; margin-bottom: 18px; display: flex; gap: 18px; }
+  .news-btn {
+    display: inline-block; background: #fff; color: #ff4d8a; border: none; border-radius: 999px;
+    padding: 12px 38px; font-weight: 700; font-size: 1.08rem; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(255,77,138,0.08); margin-top: 18px; text-decoration: none;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .news-btn:hover { background: linear-gradient(90deg,#ff4d8a,#ff9bbf); color: #fff; }
+  @media (max-width: 900px) {
+    .news-row { flex-direction: column; gap: 32px; align-items: center; }
+    .news-card { max-width: 400px; width: 90%; }
+  }
+  
+  /* Contact Form */
+  .contact-form {
+    display: flex; justify-content: center; gap: 40px; max-width: 1200px;
+    margin: 50px auto 0 auto; flex-wrap: wrap; align-items: flex-start;
+  }
+  .contact-fields-row {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; align-items: flex-start; width: 100%;
+  }
+  .contact-left, .contact-right {
+    flex: 1 1 340px; display: flex; flex-direction: column; gap: 22px;
+  }
+  .contact-left input, .contact-right textarea {
+    background: #fafaff; border: none; border-radius: 8px; padding: 18px 18px;
+    font-size: 1.08rem; color: #222; box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    outline: none; transition: box-shadow 0.2s, border 0.2s; resize: none;
+  }
+  .contact-left input:focus, .contact-right textarea:focus {
+    box-shadow: 0 4px 18px rgba(255,77,138,0.10); border: 1.5px solid #ff4d8a;
+  }
+  .contact-right textarea { min-height: 170px; max-width: 100%; }
+  .contact-btn {
+    display: block; margin: auto 0; background: linear-gradient(90deg,#ff4d8a,#ff9bbf);
+    color: #fff; border: none; border-radius: 999px; padding: 18px 48px;
+    font-size: 1.15rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(255,77,138,0.13);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s; text-align: center; padding-bottom: 10px;
+  }
+  #TOUCH { margin-top: 20px; text-align: center; }
+  .contact-btn:hover { background: #fff; color: #ff4d8a; box-shadow: 0 4px 18px rgba(255,77,138,0.08); }
+  @media (max-width: 900px) {
+    .contact-form, .contact-fields-row { flex-direction: column; gap: 18px; align-items: stretch; }
+    .contact-btn { align-self: stretch; width: 100%; }
+  }
+  
+  /* Contact Info & Map */
+  .contact-info-map {
+    display: flex; width: 100%; min-height: 320px; background: #18151d;
+  }
+  .contact-info {
+    flex: 1; color: #fff; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .contact-info h3 { font-size: 1.3rem; margin-bottom: 18px; font-weight: 700; }
+  .contact-info p { color: #bbb; font-size: 0.98rem; margin-bottom: 18px; }
+  .contact-info ul { list-style: none; padding: 0; margin-bottom: 18px; }
+  .contact-info ul li { margin-bottom: 10px; font-size: 1rem; color: #ff4d8a; }
+  .contact-info ul li i { margin-right: 10px; color: #ff4d8a; }
+  .contact-social a { color: #fff; margin-right: 12px; font-size: 1.2rem; transition: color 0.2s; }
+  .contact-social a:hover { color: #ff4d8a; }
+  .contact-map { flex: 1; min-height: 320px; }
+  .contact-map iframe {
+    width: 100%; height: 100%; min-height: 320px; border: 0;
+    filter: grayscale(0.4) brightness(0.9);
+  }
+  @media (max-width: 
+900px) {
+    .contact-info-map { flex-direction: column; }
+    .contact-map { min-height: 240px; }
+  }
+
+  </style>
+ </head>
+  <body>
+  
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">
+        <img src="./logo-light.png" alt="Logo">
+      </div>
+      <div class="nav-right">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+  
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="slider-text">
+        <h2>
+          <span>We Are Creative Digital Agency!</span>
+          <span>We are passionate Digital Design Agency specialized 
+              in beautiful and easy-to-use digital design & web development services</span>
+        </h2>
+      </div>
+      <button class="btn-start">Get Started</button>
+    </section>
+  
+    <!-- About Services Section -->
+    <section class="about-services">
+      <p class="about-welcome">Welcome To Our Agency</p>
+      <h2 class="about-title">Who We Are And What Can We Do?</h2>
+      <div class="about-underline"></div>
+      <p class="about-desc">
+        We’re full service which means we’ve got you covered on design and content right through to digital. You’ll form a lasting relationship with us, collaboration is central to everything we do. We’ll push you out of your comfort zone from time-to-time, but this is where you’ll shine. Bottom line is we want you to succeed at Faculty.
+      </p>
+      <div class="about-services-row">
+        <div class="about-service">
+          <div class="about-icon"><i class="fas fa-tablet-alt"></i></div>
+          <div class="about-service-title">Web Design</div>
+          <div class="about-service-desc">Lorem Ipsum simply dummy text of the printing and type setting when an unknown printing simply dummy industry</div>
+        </div>
+        <div class="about-service">
+          <div class="about-icon"><i class="fas fa-pencil-ruler"></i></div>
+          <div class="about-service-title">Development</div>
+          <div class="about-service-desc">Lorem Ipsum simply dummy text of the printing and type setting when an unknown printing simply dummy industry</div>
+        </div>
+        <div class="about-service">
+          <div class="about-icon"><i class="fas fa-pen-square"></i></div>
+          <div class="about-service-title">Branding</div>
+          <div class="about-service-desc">Lorem Ipsum simply dummy text of the printing and type setting when an unknown printing simply dummy industry</div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- About Section -->
+    <section id="about">
+      <div class="about-container">
+        <!-- Left image -->
+        <div class="about-image">
+          <img src="./man'.jpg" alt="Agency Image">
+        </div>
+        <!-- Right content -->
+        <div class="about-content">
+          <h2>Who We Are</h2>
+          <p>
+            We're a full-service digital agency providing creative design, web development, and branding services. 
+            Collaboration is central in everything we do. We push you out of your comfort zone so you can shine!
+          </p>
+          <!-- Rating Bars -->
+          <div class="ratings">
+            <div class="rating">
+              <span>Design <span class="percent">90%</span></span>
+              <div class="bar">
+                <div class="fill fill-design"></div>
+              </div>
+            </div>
+            <div class="rating">
+              <span>Development <span class="percent">75%</span></span>
+              <div class="bar">
+                <div class="fill fill-dev"></div>
+              </div>
+            </div>
+            <div class="rating">
+              <span>Branding <span class="percent">85%</span></span>
+              <div class="bar">
+                <div class="fill fill-brand"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Services Section -->
+    <section id="services">
+      <div class="services-container">
+        <div class="service-box">
+          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>Creative Design</h3>
+          <p>Lorem Ipsum is simply dummy text of the type setting industry.</p>
+        </div>
+        <div class="service-box">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h3>Clean & Modern Code</h3>
+          <p>Lorem Ipsum is simply dummy text of the type setting industry.</p>
+        </div>
+        <div class="service-box">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>Web Development</h3>
+          <p>Lorem Ipsum is simply dummy text of the type setting industry.</p>
+        </div>
+        <div class="service-box">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Fully Responsive</h3>
+          <p>Lorem Ipsum is simply dummy text of the type setting industry.</p>
+        </div>
+        <div class="service-box">
+          <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+          <h3>Digital Marketing</h3>
+          <p>Lorem Ipsum is simply dummy text of the type setting industry.</p>
+        </div>
+        <div class="service-box">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h3>Custom Support</h3>
+          <p>Lorem Ipsum is simply dummy text of the type setting industry.</p>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Counter Section -->
+    <section class="stats-section" id="stats">
+      <div class="stat-box">
+        <div class="stat-icon"><i class="fas fa-heart"></i></div>
+        <div class="stat-number" data-target="368">368</div>
+        <div class="stat-text">Happy Clients</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="stat-number" data-target="937">937</div>
+        <div class="stat-text">Projects Completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon"><i class="fas fa-download"></i></div>
+        <div class="stat-number" data-target="438">438</div>
+        <div class="stat-text">Files Downloaded</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="stat-number" data-target="5946">5946</div>
+        <div class="stat-text">Lines Of Code</div>
+      </div>
+    </section>
+  
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+      <h2 class="section-title">Our Portfolio</h2>
+      <div class="portfolio-container">
+        <div class="portfolio-item">
+          <img src="./watch.jpg" alt="Project 1">
+          <div class="overlay">Project 1</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="./watch2.jpg" alt="Project 2">
+          <div class="overlay">Project 2</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="./cup.jpg" alt="Project 3">
+          <div class="overlay">Project 3</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="./bag.jpg" alt="Project 4">
+          <div class="overlay">Project 4</div>
+        </div>
+        <div class="portfolio-item">
+          <img src="./book.jpg" alt="Project 5">
+          <div class="overlay">Project 5</div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Service Icons Section -->
+    <section class="service-icons-section">
+      <h2 class="service-icons-title">Our Services</h2>
+      <div class="service-icons-row">
+        <div class="service-icon-card">
+          <div class="icon"><i class="fas fa-code"></i></div>
+          <div class="label">Development</div>
+        </div>
+        <div class="service-icon-card">
+          <div class="icon"><i class="fas fa-infinity"></i></div>
+          <div class="label">Branding</div>
+        </div>
+        <div class="service-icon-card">
+          <div class="icon"><i class="fas fa-paint-brush"></i></div>
+          <div class="label">Graphic Design</div>
+        </div>
+      </div>
+      <div class="services-row-text">
+        <div class="tag">Creative Web Design</div>
+        <h2 class="heading">We Build Unique Designs And Create a Creative Websites.</h2>
+        <p>Lorem ipsum dolor sit amet, in quodsi vulputate pro. Ubique his dico vituperata uthis dico vituperata ut. in quodsiUbique maluisset vel te.</p>
+        <p>Lorem ipsum dolor sit amet, in quodsi vulputate pro. Ubique maluisset vel te, his dico vituperata ut. in quodsiUbique maluisset vel te, his dico vituperata ut in quodsiUbique his dico vituperata.</p>
+      </div>
+    </section>
+  
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+      <h2 class="pricing-title">Our Pricing</h2>
+      <div class="pricing-row">
+        <!-- Basic -->
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <div class="price"><span>10</span><sup>$</sup></div>
+          <div class="per">Per Of Month</div>
+          <ul>
+            <li>10 GB Disk Space</li>
+            <li>15 Domain Names</li>
+            <li>4 Email Address</li>
+            <li class="strike">Enhanced Security</li>
+            <li class="strike">Unlimited Support</li>
+          </ul>
+          <button class="order-btn">ORDER NOW</button>
+        </div>
+        <!-- Business (Popular) -->
+        <div class="pricing-card popular">
+          <div class="ribbon">Popular</div>
+          <h3>Business</h3>
+          <div class="price"><span>25</span><sup>$</sup></div>
+          <div class="per">Per Of Month</div>
+          <ul>
+            <li>10 GB Disk Space</li>
+            <li>15 Domain Names</li>
+            <li>4 Email Address</li>
+            <li class="strike">Enhanced Security</li>
+            <li>Unlimited Support</li>
+          </ul>
+          <button class="order-btn">ORDER NOW</button>
+        </div>
+        <!-- Premium -->
+        <div class="pricing-card">
+          <h3>Premium</h3>
+          <div class="price"><span>50</span><sup>$</sup></div>
+          <div class="per">Per Of Month</div>
+          <ul>
+            <li>10 GB Disk Space</li>
+            <li>15 Domain Names</li>
+            <li>4 Email Address</li>
+            <li>Enhanced Security</li>
+            <li>Unlimited Support</li>
+          </ul>
+          <button class="order-btn">ORDER NOW</button>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <h2 class="testimonials-title">Testimonials</h2>
+      <div class="testimonials-row">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            Lorem Ipsum is simply dummy text of the printing and type setting industry when an unknown printer took a galley.
+          </div>
+          <div class="testimonial-quote">66</div>
+          <div class="testimonial-user">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User 1">
+            <div>
+              <div class="user-name">Alex Smith</div>
+              <div class="user-role">Envato customer</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            Lorem Ipsum is simply dummy text of the printing and type setting industry when an unknown printer took a galley.
+          </div>
+          <div class="testimonial-quote">66</div>
+          <div class="testimonial-user">
+            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="User 2">
+            <div>
+              <div class="user-name">Alex Smith</div>
+              <div class="user-role">Envato customer</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            Lorem Ipsum is simply dummy text of the printing and type setting industry when an unknown printer took a galley.
+          </div>
+          <div class="testimonial-quote">66</div>
+          <div class="testimonial-user">
+            <img src="https://randomuser.me/api/portraits/women/46.jpg" alt="User 3">
+            <div>
+              <div class="user-name">Alex Smith</div>
+              <div class="user-role">Envato customer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Hero Main Section -->
+    <section class="hero-main">
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <div class="hero-tag">We Are Best Agency</div>
+          <h1 class="hero-title">We Are The Best Solution For Your Business.</h1>
+          <p class="hero-desc">
+            Lorem Ipsum is simply dummy text of the printing and type setting industry when an unknown printer took <br> a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries.
+          </p>
+          <button class="hero-btn">Getting Started</button>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Team Section -->
+    <section class="team-section">
+      <h2 class="team-title">Our Team</h2>
+      <div class="team-row">
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alex Smith">
+            <div class="team-overlay">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+          <div class="team-name">Alex Smith</div>
+          <div class="team-role">Project Manager</div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="Martin Smith">
+            <div class="team-overlay">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+          <div class="team-name">Martin Smith</div>
+          <div class="team-role">Front-End Developer</div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://randomuser.me/api/portraits/men/34.jpg" alt="Alex Martin">
+            <div class="team-overlay">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+          <div class="team-name">Alex Martin</div>
+          <div class="team-role">UI/UX Designer</div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://randomuser.me/api/portraits/men/35.jpg" alt="Alex Smith">
+            <div class="team-overlay">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+          <div class="team-name">Alex Smith</div>
+          <div class="team-role">Php Developer</div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- News Section -->
+    <section class="news-section">
+      <h2 class="news-title">Latest News</h2>
+      <div class="news-row">
+        <div class="news-card">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="News 1">
+          </div>
+          <div class="news-content">
+            <div class="news-date"><span>15</span> Aug 2025</div>
+            <div class="news-headline">48 Best WordPress Themes On Envato</div>
+            <div class="news-meta">
+              <span>WordPress</span>
+              <span>ThemeForest</span>
+              <span>Arrow</span>
+            </div>
+            <a href="#" class="news-btn">Read More</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" alt="News 2">
+          </div>
+          <div class="news-content">
+            <div class="news-date"><span>06</span> Aug 2025</div>
+            <div class="news-headline">48 Best WordPress Themes On Envato</div>
+            <div class="news-meta">
+              <span>WordPress</span>
+              <span>ThemeForest</span>
+              <span>Arrow</span>
+            </div>
+            <a href="#" class="news-btn">Read More</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80" alt="News 3">
+          </div>
+          <div class="news-content">
+            <div class="news-date"><span>20</span> Aug 2025</div>
+            <div class="news-headline">48 Best WordPress Themes On Envato</div>
+            <div class="news-meta">
+              <span>WordPress</span>
+              <span>ThemeForest</span>
+              <span>Arrow</span>
+            </div>
+            <a href="#" class="news-btn">Read More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Contact Form Section -->
+    <section>
+      <form class="contact-form">
+        <div class="contact-fields-row">
+          <div class="contact-left">
+            <h2 id="TOUCH">GET IN TOUCH</h2>
+            <input type="text" placeholder="Name *" required>
+            <input type="email" placeholder="Email *" required>
+            <input type="text" placeholder="Subject">
+          </div>
+          <div class="contact-right">
+            <textarea placeholder="Your Message *" required></textarea>
+            <button type="submit" class="contact-btn">Send Message</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  
+    <!-- Contact Info & Map Section -->
+    <section class="contact-info-map">
+      <div class="contact-info">
+        <h3>Contact Us</h3>
+        <p>Lorem ipsum is simply dummy text of the printing and type setting industry when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries.</p>
+        <ul>
+          <li><i class="fas fa-phone"></i> +201023478118 - +201023478118</li>
+          <li><i class="fas fa-envelope"></i> Support@website.com - Name@website.com</li>
+          <li><i class="fas fa-map-marker-alt"></i> 500 Bro washington - 503 new hampshire ave nw</li>
+        </ul>
+        <div class="contact-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-behance"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="contact-map">
+        <iframe src="https://www.google.com/maps?q=Los+Angeles,+CA,+USA&output=embed" frameborder="0" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+      </div>
+    </section>
+  
+  </body>
+  </html>
